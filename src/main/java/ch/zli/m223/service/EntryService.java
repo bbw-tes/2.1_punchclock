@@ -38,5 +38,28 @@ public class EntryService {
         entryRepository.persist(entry);
         return entry;
     }
+
+    public void delete(Long id) {
+        entryRepository.deleteById(id);
+    }
+
+    public Entry update(Long id, Entry updated) {
+        Entry entry = entryRepository.findById(id);
+        if (entry == null) {
+            throw new IllegalArgumentException("Entry not found");
+        }
+
+        entry.setCheckIn(updated.getCheckIn());
+        entry.setCheckOut(updated.getCheckOut());
+
+        if (updated.getEmployee() != null && updated.getEmployee().getId() != null) {
+        Employee employee = employeeRepository.findById(updated.getEmployee().getId());
+        if (employee == null) {
+            throw new IllegalArgumentException("Employee not found");
+        }
+        entry.setEmployee(employee);
+    }
+        return entry;
+    }
 }
 

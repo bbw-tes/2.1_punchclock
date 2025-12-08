@@ -40,5 +40,19 @@ public class EntryController {
             return Response.status(Response.Status.BAD_REQUEST).entity(e.getMessage()).build();
         }
     }
+
+    @DELETE
+    @Path("/{id}")
+    public Response deleteEntry(@PathParam("id") Long id) {
+        entryService.delete(id);
+        return Response.noContent().build();
+    }
+
+    @PUT
+    @Path("/{id}")
+    public Response updateEntry(@PathParam("id") Long id, Entry updated) {
+    Entry entry = entryService.update(id, updated);
+    return Response.ok(entry).build();
+    }
 }
 
