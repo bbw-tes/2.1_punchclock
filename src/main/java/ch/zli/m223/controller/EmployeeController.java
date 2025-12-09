@@ -1,6 +1,6 @@
 package ch.zli.m223.controller;
 
-import ch.zli.m223.model.Employee;
+import ch.zli.m223.dto.EmployeeDTO;
 import ch.zli.m223.service.EmployeeService;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
@@ -17,14 +17,14 @@ public class EmployeeController {
     EmployeeService employeeService;
 
     @GET
-    public List<Employee> getAllEmployees() {
+    public List<EmployeeDTO> getAllEmployees() {
         return employeeService.findAll();
     }
 
     @GET
     @Path("/{id}")
     public Response getEmployee(@PathParam("id") Long id) {
-        Employee employee = employeeService.findById(id);
+        EmployeeDTO employee = employeeService.findById(id);
         if (employee == null) {
             return Response.status(Response.Status.NOT_FOUND).build();
         }
@@ -32,9 +32,11 @@ public class EmployeeController {
     }
 
     @POST
-    public Response createEmployee(Employee employee) {
-        Employee created = employeeService.createEmployee(employee);
+    public Response createEmployee(EmployeeDTO employee) {
+        EmployeeDTO created = employeeService.createEmployee(employee);
         return Response.status(Response.Status.CREATED).entity(created).build();
     }
+
+    
 }
 
